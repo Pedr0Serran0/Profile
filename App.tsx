@@ -87,7 +87,7 @@ export default function App() {
       <View style={styles.root}>
         <StatusBar style="light" />
         <HorizonGrid tab={tabValue} />
-        <Page index={0} tab={tab}><Home onGo={go} /></Page>
+        <Page index={0} tab={tab} wide><Home onGo={go} /></Page>
         <Page index={1} tab={tab} wide><About /></Page>
         <Page index={2} tab={tab} wide><Experience /></Page>
         <Page index={3} tab={tab} wide><Projects /></Page>

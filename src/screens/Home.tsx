@@ -1,59 +1,86 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withRepeat,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated';
 import { colors, fonts } from '../theme';
 import { profile } from '../data';
+import { Chapter, Rise, T, useLayoutSizes } from '../components/Cinematic';
+import { photo } from '../images';
+
+// Tira os [parênteses retos] só para mostrar.
+const clean = (s: string) => s.replace(/[\[\]]/g, '').trim();
+
+function ScrollCue() {
+  const o = useSharedValue(0.3);
+  React.useEffect(() => {
+    o.value = withRepeat(
+      withSequence(withTiming(1, { duration: 1100 }), withTiming(0.3, { duration: 1100 })),
+      -1,
+      false,
+    );
+  }, [o]);
+  const s = useAnimatedStyle(() => ({ opacity: o.value }));
+  return (
+    <Animated.View style={[{ flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 40 }, s]}>
+      <View style={{ width: 1, height: 44, backgroundColor: colors.text }} />
+      <Text style={T.label}>PLAYER 01 · ONLINE</Text>
+    </Animated.View>
+  );
+}
 
 export function Home({ onGo }: { onGo: (n: number) => void }) {
+  const { height, big } = useLayoutSizes();
+  const scrollY = useSharedValue(0);
+  const [first, ...rest] = profile.name.split(' ');
+  const hero = big ? 150 : 68;
+
   return (
-    <View style={styles.root}>
-      <View style={styles.pill}>
-        <View style={styles.dot} />
-        <Text style={styles.pillText}>PLAYER 01 · ONLINE</Text>
-      </View>
-      <Text style={styles.h1}>
-        Olá, sou o{'\n'}
-        <Text style={styles.h1Bold}>{profile.firstName}!</Text>
-      </Text>
-      <Text style={styles.sub}>{profile.tagline}</Text>
-      <Pressable
-        accessibilityRole="button"
-        onPress={() => onGo(1)}
-        style={({ pressed }) => [styles.cta, pressed && { opacity: 0.8 }]}
-      >
-        <Text style={styles.ctaText}>Sobre mim →</Text>
-      </Pressable>
-    </View>
+    <Chapter scrollY={scrollY} height={height} image={photo}>
+      <Rise>
+        <Text style={T.label}>PORTEFÓLIO · {new Date().getFullYear()}</Text>
+        <Text style={[styles.hero, { fontSize: hero, lineHeight: hero * 0.98, marginTop: 18 }]}>
+          {first}
+          {'\n'}
+          <Text style={{ fontFamily: fonts.serifItalic }}>{rest.join(' ')}</Text>
+        </Text>
+        <Text style={styles.tagline}>{clean(profile.tagline)}</Text>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => onGo(1)}
+          style={({ pressed }) => [styles.cta, pressed && { opacity: 0.8 }]}
+        >
+          <Text style={styles.ctaText}>Sobre mim →</Text>
+        </Pressable>
+        <ScrollCue />
+      </Rise>
+    </Chapter>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, justifyContent: 'center', paddingHorizontal: 28, paddingBottom: 60 },
-  pill: {
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: colors.line,
-    backgroundColor: colors.glass,
-    marginBottom: 28,
+  hero: { fontFamily: fonts.serifLight, color: colors.text, letterSpacing: -2 },
+  tagline: {
+    fontFamily: fonts.mono,
+    fontSize: 17,
+    color: colors.cyan,
+    marginTop: 22,
+    textShadowColor: 'rgba(0,0,0,0.7)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 10,
   },
-  dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.green },
-  pillText: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 1.6, color: colors.muted },
-  h1: { fontFamily: fonts.light, fontSize: 56, lineHeight: 62, color: colors.text, letterSpacing: -1.6 },
-  h1Bold: { fontFamily: fonts.bold },
-  sub: { fontFamily: fonts.mono, fontSize: 15, color: colors.cyan, marginTop: 18 },
   cta: {
     alignSelf: 'flex-start',
-    marginTop: 36,
-    paddingHorizontal: 22,
-    minHeight: 48,
+    marginTop: 34,
+    paddingHorizontal: 24,
+    minHeight: 50,
     justifyContent: 'center',
     borderRadius: 999,
     backgroundColor: colors.text,
   },
-  ctaText: { fontFamily: fonts.semibold, fontSize: 15, color: colors.bg },
+  ctaText: { fontFamily: fonts.semibold, fontSize: 16, color: colors.bg },
 });

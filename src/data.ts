@@ -38,14 +38,51 @@ export const missions = [
   },
 ];
 
-export const projects = [1, 2, 3, 4, 5].map((n) => ({
-  stage: `0${n}`,
-  title: '[Low-Gas]',
-  description:
-    '[Descrição curta do projeto: o problema, o que construíste e o resultado.]',
-  tech: ['[Tech]', '[Tech]', '[Tech]'],
-  url: undefined as string | undefined,
-}));
+// Um projeto por bloco. Copia um bloco inteiro para acrescentar outro, ou apaga um para tirar.
+// `stage` é só o número que aparece (01, 02, ...). `url` é o link do código (ou deixa undefined).
+export const projects: {
+  stage: string;
+  title: string;
+  description: string;
+  tech: string[];
+  url?: string;
+}[] = [
+  {
+    stage: '01',
+    title: '[Nome do projeto 1]',
+    description: '[Descrição curta do projeto: o problema, o que construíste e o resultado.]',
+    tech: ['[Tech]', '[Tech]', '[Tech]'],
+    url: undefined,
+  },
+  {
+    stage: '02',
+    title: '[Nome do projeto 2]',
+    description: '[Descrição curta do projeto: o problema, o que construíste e o resultado.]',
+    tech: ['[Tech]', '[Tech]', '[Tech]'],
+    url: undefined,
+  },
+  {
+    stage: '03',
+    title: '[Nome do projeto 3]',
+    description: '[Descrição curta do projeto: o problema, o que construíste e o resultado.]',
+    tech: ['[Tech]', '[Tech]', '[Tech]'],
+    url: undefined,
+  },
+  {
+    stage: '04',
+    title: '[Nome do projeto 4]',
+    description: '[Descrição curta do projeto: o problema, o que construíste e o resultado.]',
+    tech: ['[Tech]', '[Tech]', '[Tech]'],
+    url: undefined,
+  },
+  {
+    stage: '05',
+    title: '[Nome do projeto 5]',
+    description: '[Descrição curta do projeto: o problema, o que construíste e o resultado.]',
+    tech: ['[Tech]', '[Tech]', '[Tech]'],
+    url: undefined,
+  },
+];
 
 export const techStrip = [
   '[JavaScript]', '[TypeScript]', '[C++]', '[Swift]',

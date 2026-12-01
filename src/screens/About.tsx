@@ -1,39 +1,14 @@
 import React from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
-import Animated, {
-  useAnimatedScrollHandler,
-  useAnimatedStyle,
-  useSharedValue,
-  withRepeat,
-  withSequence,
-  withTiming,
-} from 'react-native-reanimated';
+import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
 import { colors, fonts } from '../theme';
 import { profile, stats, skillGroups, techStrip, offCode, contacts } from '../data';
 import { Marquee } from '../components/Marquee';
 import { Chapter, ProgressBar, RevealText, Rise, T, useLayoutSizes } from '../components/Cinematic';
-import { photo, offImages, skillImage } from '../images';
+import { offImages, skillImage } from '../images';
 
 // Tira os [parênteses retos] só para mostrar.
 const clean = (s: string) => s.replace(/[\[\]]/g, '').trim();
-
-function ScrollCue() {
-  const o = useSharedValue(0.3);
-  React.useEffect(() => {
-    o.value = withRepeat(
-      withSequence(withTiming(1, { duration: 1100 }), withTiming(0.3, { duration: 1100 })),
-      -1,
-      false,
-    );
-  }, [o]);
-  const s = useAnimatedStyle(() => ({ opacity: o.value }));
-  return (
-    <Animated.View style={[{ flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 44 }, s]}>
-      <View style={{ width: 1, height: 44, backgroundColor: colors.text }} />
-      <Text style={T.label}>SCROLL</Text>
-    </Animated.View>
-  );
-}
 
 export function About() {
   const { height, big } = useLayoutSizes();
@@ -45,8 +20,6 @@ export function About() {
     },
   });
 
-  const [first, ...rest] = profile.name.split(' ');
-  const hero = big ? 150 : 68;
   const h2 = big ? 112 : 54;
   const intro = `Olá! Chamo-me ${profile.name}, tenho ${clean(profile.age)} anos e estudo ${clean(profile.course)} na ${clean(profile.school)}. ${clean(profile.about)} Estou sempre disponível para conversar sobre projetos. Vamos falar?`;
 
@@ -61,23 +34,9 @@ export function About() {
           maxScroll.value = h - height;
         }}
       >
-        {/* 1. Abertura */}
-        <Chapter scrollY={scrollY} height={height} image={photo}>
-          <Rise>
-            <Text style={T.label}>01 · SOBRE   ·   LVL {clean(profile.level)}</Text>
-            <Text style={[styles.hero, { fontSize: hero, lineHeight: hero * 0.98, marginTop: 18 }]}>
-              {first}
-              {'\n'}
-              <Text style={{ fontFamily: fonts.serifItalic }}>{rest.join(' ')}</Text>
-            </Text>
-            <Text style={styles.tagline}>{clean(profile.tagline)}</Text>
-            <ScrollCue />
-          </Rise>
-        </Chapter>
-
-        {/* 2. Apresentação, palavra a palavra */}
+        {/* 1. Apresentação, palavra a palavra */}
         <Chapter scrollY={scrollY} height={height} justify="center" glow={colors.violet}>
-          <Text style={[T.label, { marginBottom: 28 }]}>SOBRE MIM</Text>
+          <Text style={[T.label, { marginBottom: 28 }]}>01 · SOBRE MIM   ·   LVL {clean(profile.level)}</Text>
           <RevealText
             text={intro}
             style={{
@@ -89,12 +48,12 @@ export function About() {
           />
         </Chapter>
 
-        {/* 3. Faixa de tecnologias */}
+        {/* 2. Faixa de tecnologias */}
         <View style={{ paddingVertical: 8 }}>
           <Marquee items={techStrip.map(clean)} />
         </View>
 
-        {/* 4. Números */}
+        {/* 3. Números */}
         <Chapter scrollY={scrollY} height={height} factor={0.75} justify="center" glow={colors.cyan}>
           <View style={{ flexDirection: big ? 'row' : 'column', gap: big ? 40 : 36 }}>
             {stats.map((s, i) => (
@@ -108,7 +67,7 @@ export function About() {
           </View>
         </Chapter>
 
-        {/* 5. Skill tree sobre a foto do setup */}
+        {/* 4. Skill tree sobre a foto do setup */}
         <Chapter scrollY={scrollY} height={height} factor={1.1} image={skillImage} justify="center" shade>
           <Rise>
             <Text style={T.label}>SKILL TREE</Text>
@@ -128,7 +87,7 @@ export function About() {
           </View>
         </Chapter>
 
-        {/* 6. Fora do código */}
+        {/* 5. Fora do código */}
         <Chapter scrollY={scrollY} height={height} factor={0.7} justify="center" glow={colors.violet}>
           <Rise>
             <Text style={T.label}>FORA DO CÓDIGO</Text>
@@ -159,7 +118,7 @@ export function About() {
           </Chapter>
         ))}
 
-        {/* 7. Contactos */}
+        {/* 6. Contactos */}
         <Chapter scrollY={scrollY} height={height} justify="center" glow={colors.cyan}>
           <Rise>
             <Text style={T.label}>CONTACTOS</Text>
@@ -193,8 +152,6 @@ export function About() {
 }
 
 const styles = StyleSheet.create({
-  hero: { fontFamily: fonts.serifLight, color: colors.text, letterSpacing: -2 },
-  tagline: { fontFamily: fonts.mono, fontSize: 17, color: colors.cyan, marginTop: 22, textShadowColor: 'rgba(0,0,0,0.7)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 10 },
   h2: { fontFamily: fonts.serifLight, color: colors.text, letterSpacing: -1.5, marginTop: 10 },
   stat: { fontFamily: fonts.light, letterSpacing: -4, textAlign: 'center' },
   groupName: { fontFamily: fonts.mono, fontSize: 14, letterSpacing: 2.4, color: '#B49CFA', marginBottom: 8 },

@@ -37,7 +37,7 @@ export function Projects() {
               justify="center"
             >
               <Rise>
-                <Text style={styles.phase}>FASE {p.stage} / 0{projects.length}</Text>
+                <Text style={styles.phase}>FASE {p.stage} / {String(projects.length).padStart(2, '0')}</Text>
                 <Text style={[styles.h2, { fontSize: h2, lineHeight: h2 * 1.02 }]}>{clean(p.title)}</Text>
               </Rise>
               <Rise delay={0.08}>
