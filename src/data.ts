@@ -61,6 +61,6 @@ export const offCode = [
 
 export const contacts = [
   { label: 'GITHUB', value: 'Pedr0Serran0', url: 'https://github.com/Pedr0Serran0' },
-  { label: 'EMAIL', value: '[pedrosrfernandes@gmail.com]', url: undefined as string | undefined },
-  { label: 'LINKEDIN', value: '[Pedro Serrano]', url: undefined as string | undefined },
+  { label: 'EMAIL', value: '[pedrosrfernandes@gmail.com]', url: 'mailto:pedrosrfernandes@gmail.com' as string | undefined },
+  { label: 'LINKEDIN', value: '[Pedro Serrano]', url: 'https://www.linkedin.com/in/pedro-serrano-b564771bb' as string | undefined },
 ];

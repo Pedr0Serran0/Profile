@@ -1,15 +1,17 @@
 import React from 'react';
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '../theme';
 import { profile, stats, skillGroups, techStrip, offCode, contacts } from '../data';
 import { Heading, Hairline, Label } from '../components/ui';
 import { Marquee } from '../components/Marquee';
+import { photo, moments } from '../images';
 
 export function About() {
   return (
     <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <Label left="01 · SOBRE" right={`LVL ${profile.level}`} />
       <Heading light="Sobre" bold="mim" />
+      {photo ? <Image source={photo} style={styles.photo} /> : null}
       <Text style={styles.p}>
         Olá! Chamo-me {profile.name}, tenho {profile.age} anos e estudo {profile.course} na{' '}
         {profile.school}. {profile.about} Estou sempre disponível para conversar sobre projetos. Vamos falar?
@@ -48,6 +50,23 @@ export function About() {
         </View>
       ))}
 
+      {moments.length > 0 ? (
+        <>
+          <Hairline />
+          <Heading light="Mo" bold="mentos" />
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={styles.bleed}
+            contentContainerStyle={styles.moments}
+          >
+            {moments.map((m, i) => (
+              <Image key={i} source={m} style={styles.moment} />
+            ))}
+          </ScrollView>
+        </>
+      ) : null}
+
       <Hairline />
 
       <Label left="CONTACTOS" />
@@ -68,6 +87,9 @@ export function About() {
 
 const styles = StyleSheet.create({
   content: { paddingHorizontal: 28, paddingTop: 80, paddingBottom: 150 },
+  photo: { width: 96, height: 96, borderRadius: 48, marginTop: 22 },
+  moments: { paddingHorizontal: 28, gap: 12, marginTop: 20 },
+  moment: { width: 200, height: 260, borderRadius: 16 },
   p: { fontFamily: fonts.regular, fontSize: 17, lineHeight: 27, color: colors.body, marginTop: 22 },
   bleed: { marginHorizontal: -28, marginVertical: 32 },
   stats: { flexDirection: 'row' },
