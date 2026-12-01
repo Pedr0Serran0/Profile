@@ -1,8 +1,8 @@
 import React from 'react';
-import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
 import { colors, fonts } from '../theme';
-import { profile, stats, skillGroups, techStrip, offCode, contacts } from '../data';
+import { profile, stats, skillGroups, techStrip, offCode } from '../data';
 import { Marquee } from '../components/Marquee';
 import { Chapter, ProgressBar, RevealText, Rise, T, useLayoutSizes } from '../components/Cinematic';
 import { offImages, skillImage } from '../images';
@@ -21,7 +21,7 @@ export function About() {
   });
 
   const h2 = big ? 112 : 54;
-  const intro = `Olá! Chamo-me ${profile.name}, tenho ${clean(profile.age)} anos e estudo ${clean(profile.course)} na ${clean(profile.school)}. ${clean(profile.about)}`;
+  const intro = `Olá! Chamo-me ${profile.name}, tenho ${clean(profile.age)} anos e estudo ${clean(profile.course)} na ${clean(profile.school)}. ${clean(profile.about)} `;
 
   return (
     <View style={{ flex: 1 }}>
@@ -117,35 +117,6 @@ export function About() {
             </Rise>
           </Chapter>
         ))}
-
-        {/* 6. Contactos */}
-        <Chapter scrollY={scrollY} height={height} justify="center" glow={colors.cyan}>
-          <Rise>
-            <Text style={T.label}>CONTACTOS</Text>
-            <Text style={[styles.h2, { fontSize: h2, lineHeight: h2 }]}>
-              Gostou do que viu?{'\n'}
-              <Text style={{ fontFamily: fonts.serifItalic }}>Contacte-me.</Text>
-            </Text>
-          </Rise>
-          <View style={{ marginTop: 40 }}>
-            {contacts.map((c, i) => (
-              <Rise key={c.label} delay={0.05 + i * 0.04}>
-                <Pressable
-                  disabled={!c.url}
-                  onPress={() => c.url && Linking.openURL(c.url)}
-                  style={({ pressed }) => [styles.contact, pressed && { opacity: 0.6 }]}
-                >
-                  <Text style={T.label}>{c.label}</Text>
-                  <Text style={[styles.contactValue, { fontSize: big ? 30 : 20 }]}>
-                    {clean(c.value)}
-                    {c.url ? '  ↗' : ''}
-                  </Text>
-                </Pressable>
-              </Rise>
-            ))}
-          </View>
-          <Text style={[T.label, { marginTop: 48 }]}>© 2026 {profile.name.toUpperCase()}</Text>
-        </Chapter>
       </Animated.ScrollView>
     </View>
   );
@@ -156,14 +127,4 @@ const styles = StyleSheet.create({
   stat: { fontFamily: fonts.light, letterSpacing: -4, textAlign: 'center' },
   groupName: { fontFamily: fonts.mono, fontSize: 14, letterSpacing: 2.4, color: '#B49CFA', marginBottom: 8 },
   skills: { fontFamily: fonts.serifLight, color: colors.text },
-  contact: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    gap: 16,
-    paddingVertical: 22,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.line,
-  },
-  contactValue: { fontFamily: fonts.light, color: colors.text, flexShrink: 1, textAlign: 'right' },
 });

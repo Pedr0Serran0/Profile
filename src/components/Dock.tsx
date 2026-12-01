@@ -2,10 +2,11 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BlurView } from 'expo-blur';
+import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Path, Circle, Rect } from 'react-native-svg';
 import { colors, fonts } from '../theme';
 
-export const TABS = ['Início', 'Sobre', 'Experiência', 'Projetos'] as const;
+export const TABS = ['Início', 'Sobre', 'Experiência', 'Projetos', 'Contacto'] as const;
 
 function Icon({ index, color }: { index: number; color: string }) {
   const p = { stroke: color, strokeWidth: 1.8, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
@@ -29,6 +30,12 @@ function Icon({ index, color }: { index: number; color: string }) {
           <Path d="M8 6l-6 6 6 6M16 6l6 6-6 6" {...p} />
         </>
       )}
+      {index === 4 && (
+        <>
+          <Rect x={3} y={5} width={18} height={14} rx={2} {...p} />
+          <Path d="M3.5 7l8.5 6 8.5-6" {...p} />
+        </>
+      )}
     </Svg>
   );
 }
@@ -39,7 +46,16 @@ export function Dock({ tab, onChange }: Props) {
   const insets = useSafeAreaInsets();
   return (
     <View style={[styles.wrap, { bottom: Math.max(insets.bottom, 12) + 8 }]} pointerEvents="box-none">
-      <BlurView intensity={30} tint="dark" style={styles.pill}>
+      <BlurView intensity={70} tint="dark" style={styles.pill}>
+        {/* Brilho de vidro: luz a escorrer do canto de cima */}
+        <LinearGradient
+          pointerEvents="none"
+          colors={['rgba(255,255,255,0.22)', 'rgba(255,255,255,0.03)', 'rgba(255,255,255,0.10)']}
+          locations={[0, 0.55, 1]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={StyleSheet.absoluteFill}
+        />
         {TABS.map((label, i) => {
           const active = i === tab;
           return (
@@ -70,9 +86,13 @@ const styles = StyleSheet.create({
     padding: 6,
     borderRadius: 999,
     overflow: 'hidden',
-    backgroundColor: colors.dock,
+    backgroundColor: 'rgba(255,255,255,0.07)',
     borderWidth: 1,
-    borderColor: colors.lineStrong,
+    borderColor: 'rgba(255,255,255,0.26)',
+    shadowColor: '#000',
+    shadowOpacity: 0.45,
+    shadowRadius: 28,
+    shadowOffset: { width: 0, height: 14 },
   },
   item: {
     minHeight: 44,
@@ -84,6 +104,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
   },
-  itemActive: { backgroundColor: colors.active, paddingHorizontal: 16 },
+  itemActive: {
+    backgroundColor: 'rgba(255,255,255,0.18)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.3)',
+    paddingHorizontal: 16,
+  },
   label: { color: colors.text, fontFamily: fonts.medium, fontSize: 14 },
 });

@@ -22,7 +22,7 @@ export function Experience() {
               <Text style={T.label}>02 · EXPERIÊNCIA</Text>
               <Text style={[styles.h1, { fontSize: h1, lineHeight: h1 * 0.98 }]}>
                 As minhas{'\n'}
-                <Text style={{ fontFamily: fonts.serifItalic }}>missões</Text>
+                <Text style={{ fontFamily: fonts.serifItalic }}>experiências</Text>
               </Text>
               <Text style={[T.body, { marginTop: 28 }]}>O que já fiz e onde aprendi mais.</Text>
             </Rise>

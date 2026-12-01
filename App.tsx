@@ -24,6 +24,7 @@ import { Home } from './src/screens/Home';
 import { About } from './src/screens/About';
 import { Experience } from './src/screens/Experience';
 import { Projects } from './src/screens/Projects';
+import { Contact } from './src/screens/Contact';
 import {
   CormorantGaramond_300Light,
   CormorantGaramond_300Light_Italic,
@@ -91,6 +92,7 @@ export default function App() {
         <Page index={1} tab={tab} wide><About /></Page>
         <Page index={2} tab={tab} wide><Experience /></Page>
         <Page index={3} tab={tab} wide><Projects /></Page>
+        <Page index={4} tab={tab} wide><Contact /></Page>
         <Dock tab={tab} onChange={go} />
       </View>
     </SafeAreaProvider>

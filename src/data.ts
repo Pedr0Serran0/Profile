@@ -49,21 +49,21 @@ export const projects: {
 }[] = [
   {
     stage: '01',
-    title: '[Nome do projeto 1]',
+    title: '[LOW_GAS]',
     description: '[Descrição curta do projeto: o problema, o que construíste e o resultado.]',
     tech: ['[Tech]', '[Tech]', '[Tech]'],
     url: undefined,
   },
   {
     stage: '02',
-    title: '[Nome do projeto 2]',
+    title: '[REXP]',
     description: '[Descrição curta do projeto: o problema, o que construíste e o resultado.]',
     tech: ['[Tech]', '[Tech]', '[Tech]'],
     url: undefined,
   },
   {
     stage: '03',
-    title: '[Nome do projeto 3]',
+    title: '[KRATOS]',
     description: '[Descrição curta do projeto: o problema, o que construíste e o resultado.]',
     tech: ['[Tech]', '[Tech]', '[Tech]'],
     url: undefined,
