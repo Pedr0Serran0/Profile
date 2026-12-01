@@ -9,31 +9,30 @@ export const profile = {
   course: '[DWDM]',
   school: '[ESTG]',
   about:
-    '[Escreve aqui duas ou três frases sobre ti, o que gostas de construir e o que te move.]',
+    '[Sou uma pessoa curiosa, prática e gosto de transformar ideias em coisas reais, especialmente através da tecnologia e do desenvolvimento web e mobile. Gosto de aprender, experimentar e construir projetos que sejam úteis e tenham impacto, e o que me move é a vontade de evoluir, superar desafios e criar algo de que me possa orgulhar.]',
 };
 
 export const stats = [
   { value: '[12]', label: 'MÉDIA', color: 'cyan' },
-  { value: '[04]', label: 'LÍNGUAS', color: 'violet' },
+  { value: '[B2]', label: 'INGLÊS', color: 'violet' },
   { value: '[06]', label: 'PROJETOS', color: 'green' },
 ] as const;
 
 export const skillGroups = [
   { name: 'LINGUAGENS', items: ['[JavaScript]', '[TypeScript]', '[C++]', '[Swift]', ] },
-  { name: 'WEB E MOBILE', items: ['[React]', '[Native]', '[Figma]'] },
   { name: 'FERRAMENTAS', items: ['[Git]', '[Visual Studio Code]', '[Postman]', '[Xcode]'] },
 ];
 
 export const missions = [
   {
-    period: '[MÊS ANO] · [MÊS ANO]',
-    role: '[Cargo]',
-    company: '[Empresa ou organização]',
-    summary: '[Uma linha sobre o que fizeste e a tecnologia que usaste.]',
+    period: '[01 2025] · [06 2025]',
+    role: '[Estágiario]',
+    company: '[Controllar Innovation & Industry]',
+    summary: '[Na Controlar, trabalhei na montagem e soldadura de placas eletrónicas (PCB), interpretação de esquemas elétricos e validação/testes de componentes, utilizando multímetro e osciloscópio.]',
   },
   {
-    period: '[MÊS ANO] · [MÊS ANO]',
-    role: '[Cargo]',
+    period: '[02 2026] · [06 2026]',
+    role: '[Estágiario]',
     company: '[Empresa ou organização]',
     summary: '[Uma linha sobre o que fizeste e a tecnologia que usaste.]',
   },
@@ -41,7 +40,7 @@ export const missions = [
 
 export const projects = [1, 2, 3, 4, 5].map((n) => ({
   stage: `0${n}`,
-  title: '[Nome do projeto]',
+  title: '[Low-Gas]',
   description:
     '[Descrição curta do projeto: o problema, o que construíste e o resultado.]',
   tech: ['[Tech]', '[Tech]', '[Tech]'],

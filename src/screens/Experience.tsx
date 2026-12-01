@@ -8,7 +8,7 @@ export function Experience() {
   return (
     <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <Label left="02 · EXPERIÊNCIA" />
-      <Heading light="As minhas" bold="missões" />
+      <Heading light="As minhas" bold="experiências" />
       <View style={styles.timeline}>
         <View style={styles.rail} />
         {missions.map((m, i) => (
