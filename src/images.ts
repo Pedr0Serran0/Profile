@@ -18,3 +18,10 @@ export const offImages: Record<string, OffImage> = {
 
 // Imagem da secção "Skill tree".
 export const skillImage = require('../assets/images/setup.jpeg');
+
+// Logótipo de cada missão de Experiência, pela mesma ordem de `missions` em data.ts.
+// Deixa `undefined` numa posição que ainda não tem imagem.
+export const missionLogos: (ImageSourcePropType | undefined)[] = [
+  require('../assets/images/experiencia1.png'),
+  undefined,
+];

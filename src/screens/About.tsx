@@ -21,7 +21,7 @@ export function About() {
   });
 
   const h2 = big ? 112 : 54;
-  const intro = `Olá! Chamo-me ${profile.name}, tenho ${clean(profile.age)} anos e estudo ${clean(profile.course)} na ${clean(profile.school)}. ${clean(profile.about)} Estou sempre disponível para conversar sobre projetos. Vamos falar?`;
+  const intro = `Olá! Chamo-me ${profile.name}, tenho ${clean(profile.age)} anos e estudo ${clean(profile.course)} na ${clean(profile.school)}. ${clean(profile.about)}`;
 
   return (
     <View style={{ flex: 1 }}>
@@ -90,7 +90,7 @@ export function About() {
         {/* 5. Fora do código */}
         <Chapter scrollY={scrollY} height={height} factor={0.7} justify="center" glow={colors.violet}>
           <Rise>
-            <Text style={T.label}>FORA DO CÓDIGO</Text>
+            <Text style={T.label}>HOOBIES</Text>
             <Text style={[styles.h2, { fontSize: h2, lineHeight: h2 }]}>
               Fora do <Text style={{ fontFamily: fonts.serifItalic }}>código</Text>
             </Text>

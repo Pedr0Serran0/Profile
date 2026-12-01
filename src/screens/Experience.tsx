@@ -1,8 +1,9 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '../theme';
 import { missions } from '../data';
 import { Chapter, Rise, Scroller, T, useLayoutSizes } from '../components/Cinematic';
+import { missionLogos } from '../images';
 
 // Tira os [parênteses retos] só para mostrar.
 const clean = (s: string) => s.replace(/[\[\]]/g, '').trim();
@@ -27,26 +28,41 @@ export function Experience() {
             </Rise>
           </Chapter>
 
-          {missions.map((m, i) => (
-            <Chapter
-              key={i}
-              scrollY={scrollY}
-              height={height}
-              ghost={`0${i + 1}`}
-              glow={i % 2 ? colors.cyan : colors.violet}
-              justify="center"
-            >
-              <Rise>
-                <Text style={styles.period}>{clean(m.period)}</Text>
-                <Text style={[styles.h2, { fontSize: h2, lineHeight: h2 * 1.04 }]}>{clean(m.role)}</Text>
-                <Text style={styles.company}>{clean(m.company)}</Text>
-              </Rise>
-              <Rise delay={0.08}>
-                <View style={styles.rule} />
-                <Text style={[T.body, { maxWidth: 560 }]}>{clean(m.summary)}</Text>
-              </Rise>
-            </Chapter>
-          ))}
+          {missions.map((m, i) => {
+            const logo = missionLogos[i];
+            const side = big && !!logo;
+            return (
+              <Chapter
+                key={i}
+                scrollY={scrollY}
+                height={height}
+                ghost={logo ? undefined : `0${i + 1}`}
+                glow={i % 2 ? colors.cyan : colors.violet}
+                justify="center"
+              >
+                <View style={{ flexDirection: side ? 'row' : 'column', alignItems: side ? 'center' : 'flex-start', gap: side ? 72 : 36 }}>
+                  <View style={{ flex: side ? 1 : undefined }}>
+                    <Rise>
+                      <Text style={styles.period}>{clean(m.period)}</Text>
+                      <Text style={[styles.h2, { fontSize: h2, lineHeight: h2 * 1.04 }]}>{clean(m.role)}</Text>
+                      <Text style={styles.company}>{clean(m.company)}</Text>
+                    </Rise>
+                    <Rise delay={0.08}>
+                      <View style={styles.rule} />
+                      <Text style={[T.body, { maxWidth: 560 }]}>{clean(m.summary)}</Text>
+                    </Rise>
+                  </View>
+                  {logo ? (
+                    <Rise delay={0.12}>
+                      <View style={[styles.logoCard, { width: big ? 420 : 240, height: big ? 210 : 120 }]}>
+                        <Image source={logo} resizeMode="contain" style={{ width: '100%', height: '100%', transform: [{ scale: 1.35 }] }} />
+                      </View>
+                    </Rise>
+                  ) : null}
+                </View>
+              </Chapter>
+            );
+          })}
         </>
       )}
     </Scroller>
@@ -58,5 +74,15 @@ const styles = StyleSheet.create({
   h2: { fontFamily: fonts.serifLight, color: colors.text, letterSpacing: -1.5, marginTop: 14 },
   period: { fontFamily: fonts.mono, fontSize: 14, letterSpacing: 2.2, color: colors.cyan },
   company: { fontFamily: fonts.serifItalic, fontSize: 30, color: '#C5CCDB', marginTop: 10 },
+  logoCard: {
+    borderRadius: 24,
+    backgroundColor: '#FFFFFF',
+    padding: 0,
+    overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOpacity: 0.45,
+    shadowRadius: 30,
+    shadowOffset: { width: 0, height: 16 },
+  },
   rule: { width: 56, height: 1, backgroundColor: colors.violet, marginVertical: 26 },
 });
