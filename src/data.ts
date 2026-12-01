@@ -3,25 +3,25 @@
 export const profile = {
   name: 'Pedro Fernandes',
   firstName: 'Pedro',
-  tagline: '[curso] student_',
+  tagline: '[DWDM] student_',
   level: '[XX]',
-  age: '[XX]',
-  course: '[curso]',
-  school: '[escola]',
+  age: '[19]',
+  course: '[DWDM]',
+  school: '[ESTG]',
   about:
     '[Escreve aqui duas ou três frases sobre ti, o que gostas de construir e o que te move.]',
 };
 
 export const stats = [
-  { value: '[00]', label: 'MÉDIA', color: 'cyan' },
-  { value: '[XX]', label: 'LÍNGUAS', color: 'violet' },
-  { value: '[00]', label: 'PROJETOS', color: 'green' },
+  { value: '[12]', label: 'MÉDIA', color: 'cyan' },
+  { value: '[04]', label: 'LÍNGUAS', color: 'violet' },
+  { value: '[06]', label: 'PROJETOS', color: 'green' },
 ] as const;
 
 export const skillGroups = [
-  { name: 'LINGUAGENS', items: ['[Skill]', '[Skill]', '[Skill]'] },
-  { name: 'WEB E MOBILE', items: ['[Skill]', '[Skill]', '[Skill]'] },
-  { name: 'FERRAMENTAS', items: ['[Skill]', '[Skill]', '[Skill]'] },
+  { name: 'LINGUAGENS', items: ['[JavaScript]', '[TypeScript]', '[C++]', '[Swift]',] },
+  { name: 'WEB E MOBILE', items: ['[React]', '[Native]', '[Figma]'] },
+  { name: 'FERRAMENTAS', items: ['[Git]', '[Visual Studio Code]', '[Postman]', '[Xcode]'] },
 ];
 
 export const missions = [
@@ -47,3 +47,20 @@ export const projects = [1, 2, 3, 4, 5].map((n) => ({
   tech: ['[Tech]', '[Tech]', '[Tech]'],
   url: undefined as string | undefined,
 }));
+
+export const techStrip = [
+  '[Tech]', '[Tech]', '[Tech]', '[Tech]', '[Tech]',
+  '[Tech]', '[Tech]', '[Tech]', '[Tech]', '[Tech]',
+];
+
+export const offCode = [
+  { title: '[Interesse]', text: '[Uma frase sobre o que fazes quando não estás a programar.]' },
+  { title: '[Interesse]', text: '[Uma frase sobre o que fazes quando não estás a programar.]' },
+  { title: '[Interesse]', text: '[Uma frase sobre o que fazes quando não estás a programar.]' },
+];
+
+export const contacts = [
+  { label: 'GITHUB', value: 'Pedr0Serran0', url: 'https://github.com/Pedr0Serran0' },
+  { label: 'EMAIL', value: '[pedrosrfernandes@gmail.com]', url: undefined as string | undefined },
+  { label: 'LINKEDIN', value: '[Pedro Serrano]', url: undefined as string | undefined },
+];

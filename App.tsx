@@ -36,9 +36,9 @@ function Page({ index, tab, children }: { index: number; tab: number; children: 
     transform: [{ scale: 0.96 + 0.04 * progress.value }],
     ...(Platform.OS === 'ios' ? {} : { filter: [{ blur: 12 * (1 - progress.value) }] }),
   }));
-  return (
+    return (
     <Animated.View style={[StyleSheet.absoluteFill, style]} pointerEvents={active ? 'auto' : 'none'}>
-      {children}
+      <View style={styles.frame}>{children}</View>
     </Animated.View>
   );
 }
@@ -79,4 +79,5 @@ export default function App() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
+  frame: { flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center' },
 });
