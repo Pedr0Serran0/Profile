@@ -92,10 +92,10 @@ export const techStrip = [
 ];
 
 export const offCode = [
-  { title: 'Desporto', text: '[Gosto de fazer todos tipos de desporto sendo futsal/futebol o meu preferido!]' },
-  { title: 'Música', text: '[Gosto de ouvir uma música e tocar guitarra]' },
-  { title: 'Saúde', text: '[Amor ir ao gym]' },
-  { title: 'Viagens', text: '[Gosto de viajar e conhecer novos lugares]' },
+  { title: 'Desporto', text: '[Gosto de praticar diferentes modalidades desportivas, destacando-se o futebol e o futsal como as minhas preferidas. A prática de futsal contribuiu bastante para o desenvolvimento das minhas capacidades de trabalho em equipa, comunicação, disciplina e espírito de entreajuda.]' },
+  { title: 'Música', text: '[A música é uma parte importante dos meus interesses, gosto de ouvir diferentes estilos musicais e de tocar guitarra. Esta paixão permite-me desenvolver a criatividade, a concentração, a paciência e a capacidade de expressão pessoal.]' },
+  { title: 'Saúde', text: '[Gosto de praticar exercício físico e frequentar o ginásio, valorizando a atividade física e o bem-estar.]' },
+  { title: 'Viagens', text: '[Tenho gosto por viajar, conhecer novos lugares e descobrir diferentes culturas e experiências.]' },
 ];
 
 export const contacts = [
