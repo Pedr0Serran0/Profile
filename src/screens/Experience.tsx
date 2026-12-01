@@ -1,40 +1,62 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '../theme';
 import { missions } from '../data';
-import { Glass, Heading, Label } from '../components/ui';
+import { Chapter, Rise, Scroller, T, useLayoutSizes } from '../components/Cinematic';
+
+// Tira os [parênteses retos] só para mostrar.
+const clean = (s: string) => s.replace(/[\[\]]/g, '').trim();
 
 export function Experience() {
+  const { big } = useLayoutSizes();
+  const h1 = big ? 128 : 58;
+  const h2 = big ? 84 : 42;
+
   return (
-    <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-      <Label left="02 · EXPERIÊNCIA" />
-      <Heading light="As minhas" bold="experiências" />
-      <View style={styles.timeline}>
-        <View style={styles.rail} />
-        {missions.map((m, i) => (
-          <View key={i} style={styles.row}>
-            <View style={styles.node} />
-            <Glass style={{ flex: 1 }}>
-              <Text style={styles.period}>{m.period}</Text>
-              <Text style={styles.role}>{m.role}</Text>
-              <Text style={styles.company}>{m.company}</Text>
-              <Text style={styles.summary}>{m.summary}</Text>
-            </Glass>
-          </View>
-        ))}
-      </View>
-    </ScrollView>
+    <Scroller>
+      {(scrollY, height) => (
+        <>
+          <Chapter scrollY={scrollY} height={height} justify="center" glow={colors.violet}>
+            <Rise>
+              <Text style={T.label}>02 · EXPERIÊNCIA</Text>
+              <Text style={[styles.h1, { fontSize: h1, lineHeight: h1 * 0.98 }]}>
+                As minhas{'\n'}
+                <Text style={{ fontFamily: fonts.serifItalic }}>missões</Text>
+              </Text>
+              <Text style={[T.body, { marginTop: 28 }]}>O que já fiz e onde aprendi mais.</Text>
+            </Rise>
+          </Chapter>
+
+          {missions.map((m, i) => (
+            <Chapter
+              key={i}
+              scrollY={scrollY}
+              height={height}
+              ghost={`0${i + 1}`}
+              glow={i % 2 ? colors.cyan : colors.violet}
+              justify="center"
+            >
+              <Rise>
+                <Text style={styles.period}>{clean(m.period)}</Text>
+                <Text style={[styles.h2, { fontSize: h2, lineHeight: h2 * 1.04 }]}>{clean(m.role)}</Text>
+                <Text style={styles.company}>{clean(m.company)}</Text>
+              </Rise>
+              <Rise delay={0.08}>
+                <View style={styles.rule} />
+                <Text style={[T.body, { maxWidth: 560 }]}>{clean(m.summary)}</Text>
+              </Rise>
+            </Chapter>
+          ))}
+        </>
+      )}
+    </Scroller>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: 28, paddingTop: 80, paddingBottom: 150 },
-  timeline: { marginTop: 32, gap: 16 },
-  rail: { position: 'absolute', left: 4, top: 8, bottom: 8, width: 1, backgroundColor: colors.line },
-  row: { flexDirection: 'row', gap: 16 },
-  node: { width: 9, height: 9, borderRadius: 5, backgroundColor: colors.violet, marginTop: 22 },
-  period: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 1.4, color: colors.cyan },
-  role: { fontFamily: fonts.semibold, fontSize: 19, color: colors.text, marginTop: 8 },
-  company: { fontFamily: fonts.regular, fontSize: 14, color: colors.muted, marginTop: 2 },
-  summary: { fontFamily: fonts.regular, fontSize: 15, lineHeight: 22, color: colors.body, marginTop: 10 },
+  h1: { fontFamily: fonts.serifLight, color: colors.text, letterSpacing: -2, marginTop: 18 },
+  h2: { fontFamily: fonts.serifLight, color: colors.text, letterSpacing: -1.5, marginTop: 14 },
+  period: { fontFamily: fonts.mono, fontSize: 14, letterSpacing: 2.2, color: colors.cyan },
+  company: { fontFamily: fonts.serifItalic, fontSize: 30, color: '#C5CCDB', marginTop: 10 },
+  rule: { width: 56, height: 1, backgroundColor: colors.violet, marginVertical: 26 },
 });

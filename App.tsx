@@ -89,8 +89,8 @@ export default function App() {
         <HorizonGrid tab={tabValue} />
         <Page index={0} tab={tab}><Home onGo={go} /></Page>
         <Page index={1} tab={tab} wide><About /></Page>
-        <Page index={2} tab={tab}><Experience /></Page>
-        <Page index={3} tab={tab}><Projects /></Page>
+        <Page index={2} tab={tab} wide><Experience /></Page>
+        <Page index={3} tab={tab} wide><Projects /></Page>
         <Dock tab={tab} onChange={go} />
       </View>
     </SafeAreaProvider>

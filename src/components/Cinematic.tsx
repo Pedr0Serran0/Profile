@@ -4,6 +4,7 @@ import Animated, {
   Extrapolation,
   SharedValue,
   interpolate,
+  useAnimatedScrollHandler,
   useAnimatedStyle,
   useDerivedValue,
   useSharedValue,
@@ -151,9 +152,9 @@ export function Chapter({
                 position: 'absolute',
                 right: pad - 10,
                 top: Hs * 0.08,
-                fontFamily: fonts.serifLight,
-                fontSize: big ? 420 : 240,
-                lineHeight: big ? 420 : 240,
+                fontFamily: fonts.light,
+                fontSize: big ? 380 : 220,
+                lineHeight: big ? 380 : 220,
                 color: 'rgba(255,255,255,0.05)',
               },
               ghostStyle,
@@ -265,6 +266,37 @@ export function RevealText({ text, style }: { text: string; style: TextStyle }) 
       {words.map((w, i) => (
         <Word key={i} text={w} i={i} n={words.length} prog={prog} style={{ ...style, marginRight: gap }} />
       ))}
+    </View>
+  );
+}
+
+// Contentor de scroll com barra de progresso. Os filhos recebem scrollY e a altura da janela.
+export function Scroller({
+  children,
+}: {
+  children: (scrollY: SharedValue<number>, height: number) => React.ReactNode;
+}) {
+  const { height } = useLayoutSizes();
+  const scrollY = useSharedValue(0);
+  const maxScroll = useSharedValue(1);
+  const onScroll = useAnimatedScrollHandler({
+    onScroll: (e) => {
+      scrollY.value = e.contentOffset.y;
+    },
+  });
+  return (
+    <View style={{ flex: 1 }}>
+      <ProgressBar scrollY={scrollY} max={maxScroll} />
+      <Animated.ScrollView
+        onScroll={onScroll}
+        scrollEventThrottle={16}
+        showsVerticalScrollIndicator={false}
+        onContentSizeChange={(_, h) => {
+          maxScroll.value = h - height;
+        }}
+      >
+        {children(scrollY, height)}
+      </Animated.ScrollView>
     </View>
   );
 }

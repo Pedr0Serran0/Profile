@@ -27,7 +27,7 @@ export const missions = [
   {
     period: '[01 2025] · [06 2025]',
     role: '[Estágiario]',
-    company: '[Controllar Innovation & Industry]',
+    company: '[Controlar Innovation & Industry]',
     summary: '[Na Controlar, trabalhei na montagem e soldadura de placas eletrónicas (PCB), interpretação de esquemas elétricos e validação/testes de componentes, utilizando multímetro e osciloscópio.]',
   },
   {
