@@ -24,9 +24,25 @@ import { Home } from './src/screens/Home';
 import { About } from './src/screens/About';
 import { Experience } from './src/screens/Experience';
 import { Projects } from './src/screens/Projects';
+import {
+  CormorantGaramond_300Light,
+  CormorantGaramond_300Light_Italic,
+  CormorantGaramond_400Regular,
+  CormorantGaramond_500Medium,
+} from '@expo-google-fonts/cormorant-garamond';
 
 // Cada ecrã anima opacidade, escala e blur com a mesma curva do site de referência (900 ms).
-function Page({ index, tab, children }: { index: number; tab: number; children: React.ReactNode }) {
+function Page({
+  index,
+  tab,
+  wide,
+  children,
+}: {
+  index: number;
+  tab: number;
+  wide?: boolean;
+  children: React.ReactNode;
+}) {
   const active = tab === index;
   const progress = useDerivedValue(() =>
     withTiming(active ? 1 : 0, { duration: TRANSITION_MS, easing: TRANSITION_EASING }),
@@ -38,7 +54,7 @@ function Page({ index, tab, children }: { index: number; tab: number; children: 
   }));
     return (
     <Animated.View style={[StyleSheet.absoluteFill, style]} pointerEvents={active ? 'auto' : 'none'}>
-      <View style={styles.frame}>{children}</View>
+      <View style={wide ? styles.wide : styles.frame}>{children}</View>
     </Animated.View>
   );
 }
@@ -51,6 +67,10 @@ export default function App() {
     Inter_600SemiBold,
     Inter_700Bold,
     JetBrainsMono_500Medium,
+    CormorantGaramond_300Light,
+    CormorantGaramond_300Light_Italic,
+    CormorantGaramond_400Regular,
+    CormorantGaramond_500Medium,
   });
   const [tab, setTab] = useState(0);
   const tabValue = useSharedValue(0);
@@ -68,7 +88,7 @@ export default function App() {
         <StatusBar style="light" />
         <HorizonGrid tab={tabValue} />
         <Page index={0} tab={tab}><Home onGo={go} /></Page>
-        <Page index={1} tab={tab}><About /></Page>
+        <Page index={1} tab={tab} wide><About /></Page>
         <Page index={2} tab={tab}><Experience /></Page>
         <Page index={3} tab={tab}><Projects /></Page>
         <Dock tab={tab} onChange={go} />
@@ -80,4 +100,5 @@ export default function App() {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
   frame: { flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center' },
+  wide: { flex: 1, width: '100%' },
 });

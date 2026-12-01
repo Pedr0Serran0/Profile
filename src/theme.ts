@@ -22,6 +22,10 @@ export const fonts = {
   semibold: 'Inter_600SemiBold',
   bold: 'Inter_700Bold',
   mono: 'JetBrainsMono_500Medium',
+  serif: 'CormorantGaramond_400Regular',
+  serifLight: 'CormorantGaramond_300Light',
+  serifItalic: 'CormorantGaramond_300Light_Italic',
+  serifMedium: 'CormorantGaramond_500Medium',
 };
 
 // Transição entre ecrãs: 900 ms com cubic-bezier(0.77, 0, 0.175, 1).
