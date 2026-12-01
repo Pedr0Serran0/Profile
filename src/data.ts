@@ -3,8 +3,8 @@
 export const profile = {
   name: 'Pedro Fernandes',
   firstName: 'Pedro',
-  tagline: '[DWDM] student_',
-  level: '[XX]',
+  tagline: '[Web and Mobile Development] student_',
+  level: '[5]',
   age: '[19]',
   course: '[DWDM]',
   school: '[ESTG]',
@@ -19,7 +19,7 @@ export const stats = [
 ] as const;
 
 export const skillGroups = [
-  { name: 'LINGUAGENS', items: ['[JavaScript]', '[TypeScript]', '[C++]', '[Swift]',] },
+  { name: 'LINGUAGENS', items: ['[JavaScript]', '[TypeScript]', '[C++]', '[Swift]', ] },
   { name: 'WEB E MOBILE', items: ['[React]', '[Native]', '[Figma]'] },
   { name: 'FERRAMENTAS', items: ['[Git]', '[Visual Studio Code]', '[Postman]', '[Xcode]'] },
 ];
@@ -49,14 +49,17 @@ export const projects = [1, 2, 3, 4, 5].map((n) => ({
 }));
 
 export const techStrip = [
-  '[Tech]', '[Tech]', '[Tech]', '[Tech]', '[Tech]',
-  '[Tech]', '[Tech]', '[Tech]', '[Tech]', '[Tech]',
+  '[JavaScript]', '[TypeScript]', '[C++]', '[Swift]',
+  '[React]', '[Angular]', '[Node.js]', '[Express]',
+  '[React Native]', '[Flutter]', '[SwiftUI]', '[Jetpack Compose]', '[Figma]', 
+  '[Git]', '[GitHub]', '[GitLab]', '[VS Code]', '[Xcode]', '[Postman]',
 ];
 
 export const offCode = [
-  { title: '[Interesse]', text: '[Uma frase sobre o que fazes quando não estás a programar.]' },
-  { title: '[Interesse]', text: '[Uma frase sobre o que fazes quando não estás a programar.]' },
-  { title: '[Interesse]', text: '[Uma frase sobre o que fazes quando não estás a programar.]' },
+  { title: 'Desporto', text: '[Gosto de fazer todos tipos de desporto sendo futsal/futebol o meu preferido!]' },
+  { title: 'Música', text: '[Gosto de ouvir uma música e tocar guitarra]' },
+  { title: 'Saúde', text: '[Amor ir ao gym]' },
+  { title: 'Viagens', text: '[Gosto de viajar e conhecer novos lugares]' },
 ];
 
 export const contacts = [
