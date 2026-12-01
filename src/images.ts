@@ -10,5 +10,6 @@ export const photo = require('../assets/images/eu.jpeg');
 export const moments = [
   require('../assets/images/setup.jpeg'),
   require('../assets/images/futsal.jpeg'),
-  require('../assets/images/volante.jpeg'),
+  require('../assets/images/viagem.jpeg'),
+  require('../assets/images/musica.jpeg')
 ];
