@@ -4,7 +4,7 @@ import { colors, fonts } from '../theme';
 import { profile, stats, skillGroups, techStrip, offCode, contacts } from '../data';
 import { Heading, Hairline, Label } from '../components/ui';
 import { Marquee } from '../components/Marquee';
-import { photo, moments } from '../images';
+import { photo, offImages, skillImage } from '../images';
 
 export function About() {
   return (
@@ -33,13 +33,14 @@ export function About() {
       <Hairline />
 
       <Label left="SKILL TREE" />
-      {skillGroups.map((g) => (
+            {skillGroups.map((g) => (
         <View key={g.name} style={styles.group}>
           <Text style={styles.groupName}>{g.name}</Text>
           <Text style={styles.items}>{g.items.join('  ·  ')}</Text>
         </View>
       ))}
-
+      {skillImage ? <Image source={skillImage} style={[styles.offImage, { marginTop: 24 }]} /> : null}
+      
       <Hairline />
 
       <Heading light="Fora do" bold="código" />
@@ -47,25 +48,9 @@ export function About() {
         <View key={i} style={styles.off}>
           <Text style={styles.offTitle}>{o.title}</Text>
           <Text style={styles.offText}>{o.text}</Text>
+          {offImages[o.title] ? <Image source={offImages[o.title]} style={styles.offImage} /> : null}
         </View>
       ))}
-
-      {moments.length > 0 ? (
-        <>
-          <Hairline />
-          <Heading light="Mo" bold="mentos" />
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            style={styles.bleed}
-            contentContainerStyle={styles.moments}
-          >
-            {moments.map((m, i) => (
-              <Image key={i} source={m} style={styles.moment} />
-            ))}
-          </ScrollView>
-        </>
-      ) : null}
 
       <Hairline />
 
@@ -88,8 +73,7 @@ export function About() {
 const styles = StyleSheet.create({
   content: { paddingHorizontal: 28, paddingTop: 80, paddingBottom: 150 },
   photo: { width: 96, height: 96, borderRadius: 48, marginTop: 22 },
-  moments: { paddingHorizontal: 28, gap: 12, marginTop: 20 },
-  moment: { width: 200, height: 260, borderRadius: 16 },
+  offImage: { width: '100%', aspectRatio: 4 / 3, borderRadius: 16, marginTop: 14 },
   p: { fontFamily: fonts.regular, fontSize: 17, lineHeight: 27, color: colors.body, marginTop: 22 },
   bleed: { marginHorizontal: -28, marginVertical: 32 },
   stats: { flexDirection: 'row' },
@@ -98,7 +82,7 @@ const styles = StyleSheet.create({
   group: { marginTop: 16 },
   groupName: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 1.6, color: colors.violet },
   items: { fontFamily: fonts.regular, fontSize: 16, color: colors.body, marginTop: 6 },
-  off: { marginTop: 22 },
+  off: { marginTop: 28 },
   offTitle: { fontFamily: fonts.semibold, fontSize: 17, color: colors.text },
   offText: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 24, color: colors.body, marginTop: 4 },
   contact: {

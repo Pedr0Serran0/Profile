@@ -1,15 +1,12 @@
 import { ImageSourcePropType } from 'react-native';
 
-// 1. Põe as tuas imagens em assets/images/
-// 2. Descomenta/acrescenta aqui. Exemplo:
-//    export const photo = require('../assets/images/eu.jpg');
-//    export const moments = [require('../assets/images/m1.jpg'), require('../assets/images/m2.jpg')];
-
 export const photo = require('../assets/images/eu.jpeg');
 
-export const moments = [
-  require('../assets/images/setup.jpeg'),
-  require('../assets/images/futsal.jpeg'),
-  require('../assets/images/viagem.jpeg'),
-  require('../assets/images/musica.jpeg')
-];
+// Imagem de cada interesse de "Fora do código". A chave tem de ser igual ao título em data.ts.
+export const offImages: Record<string, ImageSourcePropType> = {
+  Desporto: require('../assets/images/futsal.jpeg'),
+  Música: require('../assets/images/musica.jpg'),
+  Viagens: require('../assets/images/viagem.jpg'),
+};
+// Imagem da secção "Skill tree".
+export const skillImage = require('../assets/images/setup.jpeg');
