@@ -96,13 +96,13 @@ export function About() {
 
         {/* 4. Números */}
         <Chapter scrollY={scrollY} height={height} factor={0.75} justify="center" glow={colors.cyan}>
-          <View style={{ flexDirection: big ? 'row' : 'column', gap: big ? 64 : 36 }}>
+          <View style={{ flexDirection: big ? 'row' : 'column', gap: big ? 40 : 36 }}>
             {stats.map((s, i) => (
-              <Rise key={s.label} delay={i * 0.06} style={{ flex: big ? 1 : undefined }}>
-                <Text style={[styles.stat, { color: colors[s.color], fontSize: big ? 120 : 76 }]}>
+              <Rise key={s.label} delay={i * 0.06} style={{ flex: big ? 1 : undefined, alignItems: 'center' }}>
+                <Text style={[styles.stat, { color: colors[s.color], fontSize: big ? 120 : 76, textAlign: 'center' }]}>
                   {clean(s.value)}
                 </Text>
-                <Text style={T.label}>{s.label}</Text>
+                <Text style={[T.label, { textAlign: 'center', marginTop: 6 }]}>{s.label}</Text>
               </Rise>
             ))}
           </View>
@@ -164,7 +164,8 @@ export function About() {
           <Rise>
             <Text style={T.label}>CONTACTOS</Text>
             <Text style={[styles.h2, { fontSize: h2, lineHeight: h2 }]}>
-              Vamos <Text style={{ fontFamily: fonts.serifItalic }}>falar?</Text>
+              Gostou do que viu?{'\n'}
+              <Text style={{ fontFamily: fonts.serifItalic }}>Contacte-me.</Text>
             </Text>
           </Rise>
           <View style={{ marginTop: 40 }}>
@@ -193,10 +194,10 @@ export function About() {
 
 const styles = StyleSheet.create({
   hero: { fontFamily: fonts.serifLight, color: colors.text, letterSpacing: -2 },
-  tagline: { fontFamily: fonts.mono, fontSize: 15, color: colors.cyan, marginTop: 22 },
+  tagline: { fontFamily: fonts.mono, fontSize: 17, color: colors.cyan, marginTop: 22, textShadowColor: 'rgba(0,0,0,0.7)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 10 },
   h2: { fontFamily: fonts.serifLight, color: colors.text, letterSpacing: -1.5, marginTop: 10 },
-  stat: { fontFamily: fonts.light, letterSpacing: -4 },
-  groupName: { fontFamily: fonts.mono, fontSize: 12, letterSpacing: 2.4, color: colors.violet, marginBottom: 8 },
+  stat: { fontFamily: fonts.light, letterSpacing: -4, textAlign: 'center' },
+  groupName: { fontFamily: fonts.mono, fontSize: 14, letterSpacing: 2.4, color: '#B49CFA', marginBottom: 8 },
   skills: { fontFamily: fonts.serifLight, color: colors.text },
   contact: {
     flexDirection: 'row',

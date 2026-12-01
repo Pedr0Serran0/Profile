@@ -76,6 +76,21 @@ export function Chapter({
     };
   });
 
+  // Aproxima a secção que entra (0.96 -> 1) e deixa a que sai crescer e esbater (1 -> 1.2),
+  // como se a página viesse ao encontro de quem vê e a anterior se afastasse.
+  const zoomStyle = useAnimatedStyle(() => {
+    const p = scrollY.value - y.value;
+    const scale =
+      p < 0
+        ? interpolate(p, [-height, 0], [0.96, 1], Extrapolation.CLAMP)
+        : interpolate(p, [0, height], [1, 1.2], Extrapolation.CLAMP);
+    const opacity =
+      p < 0
+        ? interpolate(p, [-height, -height * 0.35], [0, 1], Extrapolation.CLAMP)
+        : interpolate(p, [height * 0.35, height * 0.95], [1, 0], Extrapolation.CLAMP);
+    return { opacity, transform: [{ scale }] };
+  });
+
   const ghostStyle = useAnimatedStyle(() => {
     const p = scrollY.value - y.value;
     return { transform: [{ translateY: p * -0.25 }] };
@@ -89,6 +104,16 @@ export function Chapter({
           y.value = e.nativeEvent.layout.y;
         }}
       >
+        {!image ? (
+          <LinearGradient
+            colors={[withAlpha(glow, 0.28), 'rgba(6,7,11,0)']}
+            start={{ x: 0.1, y: 0 }}
+            end={{ x: 0.9, y: 1 }}
+            style={StyleSheet.absoluteFill}
+          />
+        ) : null}
+
+        <Animated.View style={[StyleSheet.absoluteFill, zoomStyle]}>
         {image && !isSplit ? (
           <Animated.Image
             source={image}
@@ -117,15 +142,6 @@ export function Chapter({
               style={StyleSheet.absoluteFill}
             />
           </View>
-        ) : null}
-
-        {!image ? (
-          <LinearGradient
-            colors={[withAlpha(glow, 0.28), 'rgba(6,7,11,0)']}
-            start={{ x: 0.1, y: 0 }}
-            end={{ x: 0.9, y: 1 }}
-            style={StyleSheet.absoluteFill}
-          />
         ) : null}
 
         {ghost ? (
@@ -197,6 +213,7 @@ export function Chapter({
             {children}
           </View>
         </View>
+        </Animated.View>
       </View>
     </ChapterCtx.Provider>
   );
@@ -272,8 +289,25 @@ function withAlpha(hex: string, a: number) {
 }
 
 export const T = StyleSheet.create({
-  label: { fontFamily: fonts.mono, fontSize: 12, letterSpacing: 2.4, color: colors.muted },
-  body: { fontFamily: fonts.light, fontSize: 18, lineHeight: 30, color: '#D5DAE6', maxWidth: 460 },
+  label: {
+    fontFamily: fonts.mono,
+    fontSize: 14,
+    letterSpacing: 2.2,
+    color: '#C5CCDB',
+    textShadowColor: 'rgba(0,0,0,0.65)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 8,
+  },
+  body: {
+    fontFamily: fonts.regular,
+    fontSize: 19,
+    lineHeight: 31,
+    color: '#EEF1F7',
+    maxWidth: 480,
+    textShadowColor: 'rgba(0,0,0,0.6)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 10,
+  },
 });
 
 const styles = StyleSheet.create({

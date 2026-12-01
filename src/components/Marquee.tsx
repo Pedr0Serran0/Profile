@@ -61,9 +61,9 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexShrink: 0 },
   item: {
     fontFamily: fonts.mono,
-    fontSize: 13,
+    fontSize: 16,
     letterSpacing: 1.6,
-    color: colors.muted,
+    color: '#C3C9D6',
     paddingRight: 36,
   },
 });
