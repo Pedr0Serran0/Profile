@@ -1,7 +1,7 @@
 import React from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '../theme';
-import { missions } from '../data';
+import { useLang } from '../i18n';
 import { Chapter, Rise, Scroller, T, useLayoutSizes } from '../components/Cinematic';
 import { missionLogos } from '../images';
 
@@ -10,6 +10,8 @@ const clean = (s: string) => s.replace(/[\[\]]/g, '').trim();
 
 export function Experience() {
   const { big } = useLayoutSizes();
+  const { t, content } = useLang();
+  const missions = content.missions;
   const h1 = big ? 128 : 58;
   const h2 = big ? 84 : 42;
 
@@ -19,12 +21,12 @@ export function Experience() {
         <>
           <Chapter scrollY={scrollY} height={height} justify="center" glow={colors.violet}>
             <Rise>
-              <Text style={T.label}>02 · EXPERIÊNCIA</Text>
+              <Text style={T.label}>{t.expLabel}</Text>
               <Text style={[styles.h1, { fontSize: h1, lineHeight: h1 * 0.98 }]}>
-                As minhas{'\n'}
-                <Text style={{ fontFamily: fonts.serifItalic }}>experiências</Text>
+                {t.expA}{'\n'}
+                <Text style={{ fontFamily: fonts.serifItalic }}>{t.expB}</Text>
               </Text>
-              <Text style={[T.body, { marginTop: 28 }]}>O que já fiz e onde aprendi mais.</Text>
+              <Text style={[T.body, { marginTop: 28 }]}>{t.expSub}</Text>
             </Rise>
           </Chapter>
 

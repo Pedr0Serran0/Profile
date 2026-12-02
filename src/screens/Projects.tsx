@@ -1,7 +1,7 @@
 import React from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '../theme';
-import { projects } from '../data';
+import { useLang } from '../i18n';
 import { Chapter, Rise, Scroller, T, useLayoutSizes } from '../components/Cinematic';
 
 // Tira os [parênteses retos] só para mostrar.
@@ -9,6 +9,8 @@ const clean = (s: string) => s.replace(/[\[\]]/g, '').trim();
 
 export function Projects() {
   const { big } = useLayoutSizes();
+  const { t, content } = useLang();
+  const projects = content.projects;
   const h1 = big ? 128 : 58;
   const h2 = big ? 96 : 46;
 
@@ -18,12 +20,12 @@ export function Projects() {
         <>
           <Chapter scrollY={scrollY} height={height} justify="center" glow={colors.green}>
             <Rise>
-              <Text style={T.label}>03 · PROJETOS   ·   {projects.length} FASES</Text>
+              <Text style={T.label}>{t.projLabel}   ·   {projects.length} {t.projPhases}</Text>
               <Text style={[styles.h1, { fontSize: h1, lineHeight: h1 * 0.98 }]}>
-                Projetos em{'\n'}
-                <Text style={{ fontFamily: fonts.serifItalic }}>destaque</Text>
+                {t.projA}{'\n'}
+                <Text style={{ fontFamily: fonts.serifItalic }}>{t.projB}</Text>
               </Text>
-              <Text style={[T.body, { marginTop: 28 }]}>Desce para ver cada fase.</Text>
+              <Text style={[T.body, { marginTop: 28 }]}>{t.projSub}</Text>
             </Rise>
           </Chapter>
 
@@ -37,7 +39,7 @@ export function Projects() {
               justify="center"
             >
               <Rise>
-                <Text style={styles.phase}>FASE {p.stage} / {String(projects.length).padStart(2, '0')}</Text>
+                <Text style={styles.phase}>{t.phase} {p.stage} / {String(projects.length).padStart(2, '0')}</Text>
                 <Text style={[styles.h2, { fontSize: h2, lineHeight: h2 * 1.02 }]}>{clean(p.title)}</Text>
               </Rise>
               <Rise delay={0.08}>
@@ -57,7 +59,7 @@ export function Projects() {
                   hitSlop={8}
                   style={({ pressed }) => [styles.linkRow, pressed && { opacity: 0.6 }]}
                 >
-                  <Text style={styles.link}>Ver código ↗</Text>
+                  <Text style={styles.link}>{t.viewCode}</Text>
                 </Pressable>
               </Rise>
             </Chapter>

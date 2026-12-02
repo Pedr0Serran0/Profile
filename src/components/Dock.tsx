@@ -5,6 +5,7 @@ import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Path, Circle, Rect } from 'react-native-svg';
 import { colors, fonts } from '../theme';
+import { useLang } from '../i18n';
 
 export const TABS = ['Início', 'Sobre', 'Experiência', 'Projetos', 'Contacto'] as const;
 
@@ -44,6 +45,7 @@ type Props = { tab: number; onChange: (n: number) => void };
 
 export function Dock({ tab, onChange }: Props) {
   const insets = useSafeAreaInsets();
+  const { t } = useLang();
   return (
     <View style={[styles.wrap, { bottom: Math.max(insets.bottom, 12) + 8 }]} pointerEvents="box-none">
       <BlurView intensity={70} tint="dark" style={styles.pill}>
@@ -56,11 +58,12 @@ export function Dock({ tab, onChange }: Props) {
           end={{ x: 1, y: 1 }}
           style={StyleSheet.absoluteFill}
         />
-        {TABS.map((label, i) => {
+        {TABS.map((key, i) => {
+          const label = t.tabs[i];
           const active = i === tab;
           return (
             <Pressable
-              key={label}
+              key={key}
               accessibilityRole="tab"
               accessibilityLabel={label}
               accessibilityState={{ selected: active }}

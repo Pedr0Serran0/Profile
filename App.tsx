@@ -18,6 +18,7 @@ import {
 } from '@expo-google-fonts/inter';
 import { JetBrainsMono_500Medium } from '@expo-google-fonts/jetbrains-mono';
 import { colors, TRANSITION_EASING, TRANSITION_MS } from './src/theme';
+import { LangProvider } from './src/i18n';
 import { HorizonGrid } from './src/components/HorizonGrid';
 import { Dock } from './src/components/Dock';
 import { Home } from './src/screens/Home';
@@ -84,6 +85,7 @@ export default function App() {
   if (!loaded) return <View style={styles.root} />;
 
   return (
+    <LangProvider>
     <SafeAreaProvider>
       <View style={styles.root}>
         <StatusBar style="light" />
@@ -96,6 +98,7 @@ export default function App() {
         <Dock tab={tab} onChange={go} />
       </View>
     </SafeAreaProvider>
+    </LangProvider>
   );
 }
 

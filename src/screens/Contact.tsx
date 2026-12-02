@@ -1,7 +1,8 @@
 import React from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '../theme';
-import { contacts, profile } from '../data';
+import { profile } from '../data';
+import { useLang } from '../i18n';
 import { Chapter, Rise, Scroller, T, useLayoutSizes } from '../components/Cinematic';
 
 // Tira os [parênteses retos] só para mostrar.
@@ -9,6 +10,8 @@ const clean = (s: string) => s.replace(/[\[\]]/g, '').trim();
 
 export function Contact() {
   const { big } = useLayoutSizes();
+  const { t, content } = useLang();
+  const contacts = content.contacts;
   const h1 = big ? 112 : 50;
 
   return (
@@ -16,10 +19,10 @@ export function Contact() {
       {(scrollY, height) => (
         <Chapter scrollY={scrollY} height={height} justify="center" glow={colors.cyan}>
           <Rise>
-            <Text style={T.label}>04 · CONTACTO</Text>
+            <Text style={T.label}>{t.contactLabel}</Text>
             <Text style={[styles.h1, { fontSize: h1, lineHeight: h1 * 1.02 }]}>
-              Gostou do que viu?{'\n'}
-              <Text style={{ fontFamily: fonts.serifItalic }}>Contacte-me.</Text>
+              {t.contactA}{'\n'}
+              <Text style={{ fontFamily: fonts.serifItalic }}>{t.contactB}</Text>
             </Text>
           </Rise>
           <View style={{ marginTop: 40 }}>

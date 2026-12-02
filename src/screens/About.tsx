@@ -2,7 +2,8 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
 import { colors, fonts } from '../theme';
-import { profile, stats, skillGroups, techStrip, offCode } from '../data';
+import { techStrip } from '../data';
+import { useLang } from '../i18n';
 import { Marquee } from '../components/Marquee';
 import { Chapter, ProgressBar, RevealText, Rise, T, useLayoutSizes } from '../components/Cinematic';
 import { offImages, skillImage } from '../images';
@@ -12,6 +13,8 @@ const clean = (s: string) => s.replace(/[\[\]]/g, '').trim();
 
 export function About() {
   const { height, big } = useLayoutSizes();
+  const { t, content } = useLang();
+  const { profile, stats, skillGroups, offCode } = content;
   const scrollY = useSharedValue(0);
   const maxScroll = useSharedValue(1);
   const onScroll = useAnimatedScrollHandler({
@@ -21,7 +24,7 @@ export function About() {
   });
 
   const h2 = big ? 112 : 54;
-  const intro = `Olá! Chamo-me ${profile.name}, tenho ${clean(profile.age)} anos e estudo ${clean(profile.course)} na ${clean(profile.school)}. ${clean(profile.about)} `;
+  const intro = t.intro(profile.name, clean(profile.age), clean(profile.course), clean(profile.school), clean(profile.about));
 
   return (
     <View style={{ flex: 1 }}>
@@ -36,7 +39,7 @@ export function About() {
       >
         {/* 1. Apresentação, palavra a palavra */}
         <Chapter scrollY={scrollY} height={height} justify="center" glow={colors.violet}>
-          <Text style={[T.label, { marginBottom: 28 }]}>01 · SOBRE MIM   ·   LVL {clean(profile.level)}</Text>
+          <Text style={[T.label, { marginBottom: 28 }]}>{t.aboutLabel}   ·   LVL {clean(profile.level)}</Text>
           <RevealText
             text={intro}
             style={{
@@ -72,7 +75,7 @@ export function About() {
           <Rise>
             <Text style={T.label}>SKILL TREE</Text>
             <Text style={[styles.h2, { fontSize: h2, lineHeight: h2 }]}>
-              Skill <Text style={{ fontFamily: fonts.serifItalic }}>tree</Text>
+              {t.skillA}<Text style={{ fontFamily: fonts.serifItalic }}>{t.skillB}</Text>
             </Text>
           </Rise>
           <View style={{ marginTop: 36, gap: 26, maxWidth: big ? 640 : '100%' }}>
@@ -90,22 +93,22 @@ export function About() {
         {/* 5. Fora do código */}
         <Chapter scrollY={scrollY} height={height} factor={0.7} justify="center" glow={colors.violet}>
           <Rise>
-            <Text style={T.label}>HOOBIES</Text>
+            <Text style={T.label}>{t.hobbiesLabel}</Text>
             <Text style={[styles.h2, { fontSize: h2, lineHeight: h2 }]}>
-              Fora do <Text style={{ fontFamily: fonts.serifItalic }}>código</Text>
+              {t.hobbiesA}<Text style={{ fontFamily: fonts.serifItalic }}>{t.hobbiesB}</Text>
             </Text>
           </Rise>
         </Chapter>
 
         {offCode.map((o, i) => (
           <Chapter
-            key={o.title}
+            key={o.key}
             scrollY={scrollY}
             height={height}
-            image={offImages[o.title]?.src}
-            split={offImages[o.title]?.split}
-            side={offImages[o.title]?.side}
-            ghost={offImages[o.title] ? undefined : `0${i + 1}`}
+            image={offImages[o.key]?.src}
+            split={offImages[o.key]?.split}
+            side={offImages[o.key]?.side}
+            ghost={offImages[o.key] ? undefined : `0${i + 1}`}
             glow={i % 2 ? colors.cyan : colors.green}
           >
             <Rise>
