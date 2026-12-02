@@ -72,7 +72,7 @@ export const ui = {
 // ---------------------------------------------------------------------------
 const en = {
   about:
-    "I'm a curious, hands-on person who likes turning ideas into real things, especially through technology and web and mobile development. I enjoy learning, experimenting and building projects that are useful and have an impact, and what drives me is the will to grow, overcome challenges and create something I can be proud of.",
+    "I'm a curious, hands-on person who likes turning ideas into real things, especially through technology and web and mobile development. I enjoy learning, experimenting and building projects that are useful and have an impact. What drives me is the will to grow, overcome challenges and create something I can be proud of.",
   stats: ['AVERAGE', 'ENGLISH', 'PROJECTS'],
   skillGroups: ['LANGUAGES', 'TOOLS'],
   missions: [

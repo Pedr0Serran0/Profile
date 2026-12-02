@@ -9,7 +9,7 @@ export const profile = {
   course: '[DWDM]',
   school: '[ESTG]',
   about:
-    '[Sou uma pessoa curiosa, prática e gosto de transformar ideias em coisas reais, especialmente através da tecnologia e do desenvolvimento web e mobile. Gosto de aprender, experimentar e construir projetos que sejam úteis e tenham impacto, e o que me move é a vontade de evoluir, superar desafios e criar algo de que me possa orgulhar.]',
+    '[Sou uma pessoa curiosa, prática e gosto de transformar ideias em coisas reais, especialmente através da tecnologia e do desenvolvimento web e mobile. Gosto de aprender, experimentar e construir projetos que sejam úteis e que tenham impacto. O que me motiva é a vontade de evoluir, superar desafios e criar algo de que me possa orgulhar.]',
 };
 
 export const stats = [

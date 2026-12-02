@@ -38,14 +38,14 @@ export function About() {
         }}
       >
         {/* 1. Apresentação, palavra a palavra */}
-        <Chapter scrollY={scrollY} height={height} justify="center" glow={colors.violet}>
+        <Chapter scrollY={scrollY} height={height} factor={big ? 1 : 1.3} justify="center" glow={colors.violet}>
           <Text style={[T.label, { marginBottom: 28 }]}>{t.aboutLabel}   ·   LVL {clean(profile.level)}</Text>
           <RevealText
             text={intro}
             style={{
               fontFamily: fonts.serifLight,
-              fontSize: big ? 56 : 32,
-              lineHeight: big ? 66 : 40,
+              fontSize: big ? 56 : 29,
+              lineHeight: big ? 66 : 37,
               color: colors.text,
             }}
           />
