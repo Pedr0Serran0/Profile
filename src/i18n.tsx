@@ -14,7 +14,7 @@ export const ui = {
     aboutCta: 'Sobre mim →',
     aboutLabel: '01 · SOBRE MIM',
     intro: (name: string, age: string, course: string, school: string, about: string) =>
-      `Olá! Chamo-me ${name}, tenho ${age} anos e estudo ${course} na ${school}. ${about}`,
+      `Olá! Chamo-me ${name}, tenho ${age} anos e estudo Desenvolvimento Web e Dispositivos Móveis(${course}) na ${school}. ${about}`,
     skillTree: 'Skill tree',
     skillA: 'Skill ',
     skillB: 'tree',
@@ -42,7 +42,7 @@ export const ui = {
     aboutCta: 'About me →',
     aboutLabel: '01 · ABOUT ME',
     intro: (name: string, age: string, course: string, school: string, about: string) =>
-      `Hi! My name is ${name}, I'm ${age} years old and I study ${course} at ${school}. ${about}`,
+      `Hi! My name is ${name}, I'm ${age} years old and I study Web and Mobile Development(${course}) at ${school}. ${about}`,
     skillTree: 'Skill tree',
     skillA: 'Skill ',
     skillB: 'tree',
