@@ -12,7 +12,7 @@ export type OffImage = {
 // Imagem de cada interesse de "Fora do código". A chave tem de ser igual ao título em data.ts.
 export const offImages: Record<string, OffImage> = {
   Desporto: { src: require('../assets/images/futsal.jpeg') },
-  Música: { src: require('../assets/images/musica.jpg'), split: true, side: 'right' },
+  Música: { src: require('../assets/images/musica.png'), split: true, side: 'right' },
   Viagens: { src: require('../assets/images/viagem.jpg'), split: true, side: 'left' },
 };
 
