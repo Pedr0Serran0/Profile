@@ -73,7 +73,7 @@ export function Home({ onGo }: { onGo: (n: number) => void }) {
 
   return (
     <View style={{ flex: 1 }}>
-      <Chapter scrollY={scrollY} height={height} image={photo}>
+      <Chapter scrollY={scrollY} height={height} image={photo} imageShift={big ? 0.16 : 0}>
         <Rise>
           <Text style={T.label}>{t.portfolio} · {new Date().getFullYear()}</Text>
           <Text style={[styles.hero, { fontSize: hero, lineHeight: hero * 0.98, marginTop: 18 }]}>

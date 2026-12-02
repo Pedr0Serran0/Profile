@@ -34,6 +34,8 @@ type ChapterProps = {
   /** Multiplicador da altura da secção (1 = ecrã inteiro). */
   factor?: number;
   image?: ImageSourcePropType;
+  /** Empurra o motivo da foto para a direita (0.1 = 10% da largura). */
+  imageShift?: number;
   /** Cor do brilho quando não há imagem. */
   glow?: string;
   /** Numeral gigante em segundo plano. */
@@ -54,6 +56,7 @@ export function Chapter({
   height,
   factor = 1,
   image,
+  imageShift = 0,
   glow = colors.violet,
   ghost,
   justify = 'flex-end',
@@ -120,7 +123,7 @@ export function Chapter({
             source={image}
             resizeMode="cover"
             style={[
-              { position: 'absolute', left: 0, width: '100%', top: -0.15 * Hs, height: 1.3 * Hs },
+              { position: 'absolute', left: 0, width: `${100 + imageShift * 100}%`, top: -0.15 * Hs, height: 1.3 * Hs },
               imgStyle,
             ]}
           />
