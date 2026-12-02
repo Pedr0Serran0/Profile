@@ -28,3 +28,13 @@ export const missionLogos: (ImageSourcePropType | undefined)[] = [
 // Fundos das capas de Experiência e Projetos.
 export const experienceHero = require('../assets/images/Experiencia.png');
 export const projectsHero = require('../assets/images/Projetos.png');
+// Imagem de cada projeto, pela mesma ordem de `projects` em data.ts.
+// `scale` aproxima a imagem (útil quando o logótipo tem muita margem à volta).
+// Deixa `undefined` numa posição que ainda não tem imagem.
+export const projectImages: ({ src: ImageSourcePropType; scale?: number } | undefined)[] = [
+  { src: require('../assets/images/LOW_GAS.jpg') },
+  { src: require('../assets/images/REXP.png'), scale: 1.75 },
+  undefined,
+  undefined,
+  undefined,
+];

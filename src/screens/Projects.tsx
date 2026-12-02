@@ -1,9 +1,9 @@
 import React from 'react';
-import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '../theme';
 import { useLang } from '../i18n';
 import { Chapter, Rise, Scroller, T, useLayoutSizes } from '../components/Cinematic';
-import { projectsHero } from '../images';
+import { projectImages, projectsHero } from '../images';
 
 // Tira os [parênteses retos] só para mostrar.
 const clean = (s: string) => s.replace(/[\[\]]/g, '').trim();
@@ -30,41 +30,56 @@ export function Projects() {
             </Rise>
           </Chapter>
 
-          {projects.map((p, i) => (
-            <Chapter
-              key={p.stage + i}
-              scrollY={scrollY}
-              height={height}
-              ghost={p.stage}
-              glow={i % 2 ? colors.cyan : colors.green}
-              justify="center"
-            >
-              <Rise>
-                <Text style={styles.phase}>{t.phase} {p.stage} / {String(projects.length).padStart(2, '0')}</Text>
-                <Text style={[styles.h2, { fontSize: h2, lineHeight: h2 * 1.02 }]}>{clean(p.title)}</Text>
-              </Rise>
-              <Rise delay={0.08}>
-                <Text style={[T.body, { marginTop: 20, maxWidth: 560 }]}>{clean(p.description)}</Text>
-                <View style={styles.chips}>
-                  {p.tech.map((t, k) => (
-                    <View key={k} style={styles.chip}>
-                      <Text style={styles.chipText}>{clean(t)}</Text>
-                    </View>
-                  ))}
+          {projects.map((p, i) => {
+            const img = projectImages[i];
+            const side = big && !!img;
+            return (
+              <Chapter
+                key={p.stage + i}
+                scrollY={scrollY}
+                height={height}
+                ghost={img ? undefined : p.stage}
+                glow={i % 2 ? colors.cyan : colors.green}
+                justify="center"
+              >
+                <View style={{ flexDirection: side ? 'row' : 'column', alignItems: side ? 'center' : 'flex-start', gap: side ? 72 : 32 }}>
+                  <View style={{ flex: side ? 1 : undefined }}>
+                    <Rise>
+                      <Text style={styles.phase}>{t.phase} {p.stage} / {String(projects.length).padStart(2, '0')}</Text>
+                      <Text style={[styles.h2, { fontSize: h2, lineHeight: h2 * 1.02 }]}>{clean(p.title)}</Text>
+                    </Rise>
+                    <Rise delay={0.08}>
+                      <Text style={[T.body, { marginTop: 20, maxWidth: 560 }]}>{clean(p.description)}</Text>
+                      <View style={styles.chips}>
+                        {p.tech.map((t, k) => (
+                          <View key={k} style={styles.chip}>
+                            <Text style={styles.chipText}>{clean(t)}</Text>
+                          </View>
+                        ))}
+                      </View>
+                    </Rise>
+                    <Rise delay={0.14}>
+                      <Pressable
+                        disabled={!p.url}
+                        onPress={() => p.url && Linking.openURL(p.url)}
+                        hitSlop={8}
+                        style={({ pressed }) => [styles.linkRow, pressed && { opacity: 0.6 }]}
+                      >
+                        <Text style={styles.link}>{t.viewCode}</Text>
+                      </Pressable>
+                    </Rise>
+                  </View>
+                  {img ? (
+                    <Rise delay={0.12}>
+                      <View style={[styles.imgCard, { width: big ? 460 : 260, height: big ? 460 : 260 }]}>
+                        <Image source={img.src} resizeMode="cover" style={{ width: '100%', height: '100%', transform: [{ scale: img.scale ?? 1 }] }} />
+                      </View>
+                    </Rise>
+                  ) : null}
                 </View>
-              </Rise>
-              <Rise delay={0.14}>
-                <Pressable
-                  disabled={!p.url}
-                  onPress={() => p.url && Linking.openURL(p.url)}
-                  hitSlop={8}
-                  style={({ pressed }) => [styles.linkRow, pressed && { opacity: 0.6 }]}
-                >
-                  <Text style={styles.link}>{t.viewCode}</Text>
-                </Pressable>
-              </Rise>
-            </Chapter>
-          ))}
+              </Chapter>
+            );
+          })}
         </>
       )}
     </Scroller>
@@ -72,6 +87,17 @@ export function Projects() {
 }
 
 const styles = StyleSheet.create({
+  imgCard: {
+    borderRadius: 28,
+    overflow: 'hidden',
+    backgroundColor: '#0A0D18',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.14)',
+    shadowColor: '#000',
+    shadowOpacity: 0.5,
+    shadowRadius: 36,
+    shadowOffset: { width: 0, height: 18 },
+  },
   h1: { fontFamily: fonts.serifLight, color: colors.text, letterSpacing: -2, marginTop: 18 },
   h2: { fontFamily: fonts.serifLight, color: colors.text, letterSpacing: -1.5, marginTop: 14 },
   phase: { fontFamily: fonts.mono, fontSize: 14, letterSpacing: 2.2, color: colors.green },

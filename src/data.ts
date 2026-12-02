@@ -68,20 +68,20 @@ export const projects: {
     tech: ['[Tech]', '[Tech]', '[Tech]'],
     url: undefined,
   },
-  {
-    stage: '04',
-    title: '[Nome do projeto 4]',
-    description: '[Descrição curta do projeto: o problema, o que construíste e o resultado.]',
-    tech: ['[Tech]', '[Tech]', '[Tech]'],
-    url: undefined,
-  },
-  {
-    stage: '05',
-    title: '[Nome do projeto 5]',
-    description: '[Descrição curta do projeto: o problema, o que construíste e o resultado.]',
-    tech: ['[Tech]', '[Tech]', '[Tech]'],
-    url: undefined,
-  },
+  // {
+    // stage: '04',
+    // title: '[Nome do projeto 4]',
+    // description: '[Descrição curta do projeto: o problema, o que construíste e o resultado.]',
+    // tech: ['[Tech]', '[Tech]', '[Tech]'],
+    // url: undefined,
+  // },
+  // {
+    // stage: '05',
+    // title: '[Nome do projeto 5]',
+    // description: '[Descrição curta do projeto: o problema, o que construíste e o resultado.]',
+    // tech: ['[Tech]', '[Tech]', '[Tech]'],
+    // url: undefined,
+  // },
 ];
 
 export const techStrip = [
