@@ -16,6 +16,8 @@ export const offImages: Record<string, OffImage> = {
   Viagens: { src: require('../assets/images/viagem.jpg'), split: true, side: 'left' },
 };
 
+// Fundo da capa "Fora do código".
+export const hobbiesHero = require('../assets/images/OffCode.png');
 // Imagem da secção "Skill tree".
 export const skillImage = require('../assets/images/setup.jpeg');
 

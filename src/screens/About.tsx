@@ -6,7 +6,7 @@ import { techStrip } from '../data';
 import { useLang } from '../i18n';
 import { Marquee } from '../components/Marquee';
 import { Chapter, ProgressBar, RevealText, Rise, T, useLayoutSizes } from '../components/Cinematic';
-import { offImages, skillImage } from '../images';
+import { hobbiesHero, offImages, skillImage } from '../images';
 
 // Tira os [parênteses retos] só para mostrar.
 const clean = (s: string) => s.replace(/[\[\]]/g, '').trim();
@@ -91,7 +91,7 @@ export function About() {
         </Chapter>
 
         {/* 5. Fora do código */}
-        <Chapter scrollY={scrollY} height={height} factor={0.7} justify="center" glow={colors.violet}>
+        <Chapter scrollY={scrollY} height={height} factor={0.7} justify="center" image={hobbiesHero} shade>
           <Rise>
             <Text style={T.label}>{t.hobbiesLabel}</Text>
             <Text style={[styles.h2, { fontSize: h2, lineHeight: h2 }]}>
