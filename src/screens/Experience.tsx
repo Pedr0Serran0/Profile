@@ -3,7 +3,7 @@ import { Image, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '../theme';
 import { useLang } from '../i18n';
 import { Chapter, Rise, Scroller, T, useLayoutSizes } from '../components/Cinematic';
-import { missionLogos } from '../images';
+import { experienceHero, missionLogos } from '../images';
 
 // Tira os [parênteses retos] só para mostrar.
 const clean = (s: string) => s.replace(/[\[\]]/g, '').trim();
@@ -19,7 +19,7 @@ export function Experience() {
     <Scroller>
       {(scrollY, height) => (
         <>
-          <Chapter scrollY={scrollY} height={height} justify="center" glow={colors.violet}>
+          <Chapter scrollY={scrollY} height={height} justify="center" image={experienceHero} shade>
             <Rise>
               <Text style={T.label}>{t.expLabel}</Text>
               <Text style={[styles.h1, { fontSize: h1, lineHeight: h1 * 0.98 }]}>

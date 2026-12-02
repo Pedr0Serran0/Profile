@@ -25,3 +25,6 @@ export const missionLogos: (ImageSourcePropType | undefined)[] = [
   require('../assets/images/experiencia1.png'),
   undefined,
 ];
+// Fundos das capas de Experiência e Projetos.
+export const experienceHero = require('../assets/images/Experiencia.png');
+export const projectsHero = require('../assets/images/Projetos.png');

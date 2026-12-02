@@ -3,6 +3,7 @@ import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '../theme';
 import { useLang } from '../i18n';
 import { Chapter, Rise, Scroller, T, useLayoutSizes } from '../components/Cinematic';
+import { projectsHero } from '../images';
 
 // Tira os [parênteses retos] só para mostrar.
 const clean = (s: string) => s.replace(/[\[\]]/g, '').trim();
@@ -18,7 +19,7 @@ export function Projects() {
     <Scroller>
       {(scrollY, height) => (
         <>
-          <Chapter scrollY={scrollY} height={height} justify="center" glow={colors.green}>
+          <Chapter scrollY={scrollY} height={height} justify="center" image={projectsHero} shade>
             <Rise>
               <Text style={T.label}>{t.projLabel}   ·   {projects.length} {t.projPhases}</Text>
               <Text style={[styles.h1, { fontSize: h1, lineHeight: h1 * 0.98 }]}>
